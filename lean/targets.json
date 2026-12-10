@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082653-6FFE-froese-george-path-cover-rank-question-1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P$ be a finite partially ordered set with least element $\\hat{0}$. For each $p\\in P$, let $\\gamma(p)$ be the set of saturated paths from $\\hat{0}$ to $p$, including the length-zero path at $\\hat{0}$. A path cover is represented by a family $A=(A_p)_{p\\in P}$, where each $A_p$ is a partition of $\\gamma(p)$. The family is compatible if, for each cover relation $u\\lessdot v$ in $P$, extending every path in any one block of $A_u$ along that edge gives paths that all lie in a single block of $A_v$. The compatible families form the path-cover lattice, ordered by componentwise refinement from coarser to finer partitions.\n\nWrite $|A_p|$ for the number of blocks in $A_p$. The rank of $A$ and the height of the lattice are\n$$\n\\rho(A)=\\sum_{p\\in P}(|A_p|-1),\\qquad H=\\sum_{p\\in P}(|\\gamma(p)|-1).\n$$\nFor each $0\\le k\\le H$, let $r_k$ be the number of compatible families of rank $k$.\n\nIs it true that for every such $P$ at least one of the following holds?\n\n- The sequence is log-concave. For every integer $0<k<H$, $r_{k-1}r_{k+1}\\le r_k^2$.\n- The sequence is unimodal. There is an integer $0\\le m\\le H$ such that $r_i\\le r_j$ whenever $0\\le i\\le j\\le m$, and $r_i\\ge r_j$ whenever $m\\le i\\le j\\le H$.",
+          "title": "Froese–George Question 1 on path-cover rank sequences",
+          "value": "Theorem 3 establishes supersolvability for path-cover lattices. The question asks whether their rank counts obey one of two shape properties."
+        },
+        "zh": {
+          "statement": "设 $P$ 是有最小元 $\\hat{0}$ 的有限偏序集。对每个 $p\\in P$，令 $\\gamma(p)$ 为从 $\\hat{0}$ 到 $p$ 的饱和路径集合，其中 $\\gamma(\\hat{0})$ 包含长度为零的路径。用分划族 $A=(A_p)_{p\\in P}$ 表示路径覆盖，其中 $A_p$ 是 $\\gamma(p)$ 的一个分划。如果对 $P$ 的每条覆盖边 $u\\lessdot v$，沿该边延伸 $A_u$ 任意同一块中的所有路径，所得路径都落在 $A_v$ 的同一块内，则称该分划族相容。相容分划族按各分量从粗分划到细分划的细化关系构成路径覆盖格。\n\n记 $|A_p|$ 为 $A_p$ 的块数。$A$ 的秩和路径覆盖格的高度分别为\n$$\n\\rho(A)=\\sum_{p\\in P}(|A_p|-1),\\qquad H=\\sum_{p\\in P}(|\\gamma(p)|-1).\n$$\n对于每个 $0\\le k\\le H$，令 $r_k$ 为秩为 $k$ 的相容分划族的个数。\n\n是否对每个这样的 $P$，以下两个性质中至少有一个成立？\n\n- 序列对数凹。对每个满足 $0<k<H$ 的整数 $k$，都有 $r_{k-1}r_{k+1}\\le r_k^2$。\n- 序列单峰。存在整数 $m$ 满足 $0\\le m\\le H$，使得当 $0\\le i\\le j\\le m$ 时有 $r_i\\le r_j$，而当 $m\\le i\\le j\\le H$ 时有 $r_i\\ge r_j$。",
+          "title": "Froese–George 第 1 题：路径覆盖格的秩计数序列",
+          "value": "定理 3 证明了路径覆盖格具有超可解性。本题询问这类格的秩计数是否至少满足对数凹性或单峰性之一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matteus Froese",
+          "Ian George"
+        ],
+        "locator": "§4, Question 1, printed p. 23 (PDF p. 23).",
+        "path": "README.md",
+        "prior_credit": "Matteus Froese and Ian George posed Question 1 and established the grading of the path-cover lattice. TrureTuring issue #33328 records the Codex CLI successor-search construction of a 15-element base poset, the independent check of its rank counts, and the formal probe’s Lean refutation. The fixed Lean declaration refutes both sequence properties on the same poset.",
+        "revision": "fcbd63bf6ef2f03eccbb28090da35b86bf3eac9e",
+        "sha256": "0283393f13bbf6cd7a514a7074588201ae2a7fb14c3e9e5204be1d24335cc960"
+      },
+      "state": "preparing",
+      "target_digest": "1f9b958712929183926fa410354dc687d7404459fc78d30bf204e8f9c63b874b"
+    }
+  }
 }
