@@ -24,6 +24,30 @@
           "value": "定理 3 证明了路径覆盖格具有超可解性。本题询问这类格的秩计数是否至少满足对数凹性或单峰性之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The least point contributes its length zero path. Heights zero and one give no interior log concavity test, and the weak unimodality mode may lie at either endpoint.",
+        "correspondence": {
+          "conclusion": "The target universally asks for log concavity or weak unimodality of the rank counts for each base. A counterexample must fail both conditions on one base.",
+          "correspondence": "Represent rooted paths by Hasse quiver paths and path splits by compatible partitions. The number of cover vertices is the total block count, which translates the source grading to the displayed sums.",
+          "definitions": "Definition Two describes compatible endpoint partitions of saturated rooted paths. Definition Four and Theorem Two give the lattice order, and Corollary One supplies the rank and height.",
+          "hypotheses": "The base is a finite partially ordered set with least element. The finite unique minimal element convention of the source is equivalent to this assumption.",
+          "reviewer": "site-review-YQ8NelaQqL179YXcqKoPVLnaAT7fA2eFz6i5Y1HMQ_w",
+          "scope": "The review covers all of Question One for the rooted lattice in Section Three. The other questions on page 23 concern different properties of path covers.",
+          "source_statement": "Question One on page 23 of the first arXiv version asks whether the rank counts of the path cover lattice are always log concave or unimodal."
+        },
+        "dependencies": "The mathematical correspondence uses the source path convention, Definition Two, Definition Four, Corollary One and Theorem Two. The frozen Lean target uses Mathlib quiver paths, finite partitions and finite cardinalities.",
+        "domains": "The base is finite and rooted. Endpoints range over the base, paths are saturated and rooted, and rank counts and their indices lie in the natural numbers.",
+        "evidence": {
+          "audit_sha256": "7fbc4cc859dcfa51b584250f6d87a42fbba1cf787814fe5f2fde42f772b57dc4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "95fa341d183384fb05f05a606bc90e8651f623d0f2fd346dd5ff6acdebf95ac3"
+        },
+        "nonvacuity": "A singleton base and its full endpoint partition realize the domain. For any base, its coarse and discrete families attain the extreme ranks, and the fixed refutation exhibits an interior rank.",
+        "preparer": "site-publication-fcbd63bf6ef2f03eccbb28090da35b86bf3eac9e",
+        "reviewer": "site-review-YQ8NelaQqL179YXcqKoPVLnaAT7fA2eFz6i5Y1HMQ_w",
+        "source_sha256": "0283393f13bbf6cd7a514a7074588201ae2a7fb14c3e9e5204be1d24335cc960",
+        "target_digest": "1f9b958712929183926fa410354dc687d7404459fc78d30bf204e8f9c63b874b"
+      },
       "source": {
         "authors": [
           "Matteus Froese",
@@ -35,7 +59,7 @@
         "revision": "fcbd63bf6ef2f03eccbb28090da35b86bf3eac9e",
         "sha256": "0283393f13bbf6cd7a514a7074588201ae2a7fb14c3e9e5204be1d24335cc960"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1f9b958712929183926fa410354dc687d7404459fc78d30bf204e8f9c63b874b"
     }
   }
