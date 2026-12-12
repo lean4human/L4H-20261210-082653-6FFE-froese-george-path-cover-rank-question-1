@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OrderBot entails a point, so empty base posets are excluded and the singleton base is included.",
+      "clause": "finite-rooted-domain",
+      "conclusion": "Each eligible base poset has its own rank count function and its own disjunction of sequence properties.",
+      "definitions": "A finite poset with a unique minimal element has a least element, by descending from any element to a minimal one.",
+      "dependencies": "Section One point Two and Section Two point One supply the base assumptions before Definition Two.",
+      "hypotheses": "PartialOrder, OrderBot and Fintype express the running domain assumptions of pages 3 and 4. The base poset need not be graded.",
+      "nonvacuity": "The singleton is an eligible base. Its sole rooted path and its sole partition give a rank count at zero.",
+      "quantifiers": "The outer universal binder runs over every base type equipped with a partial order, a bottom element and a finite enumeration.",
+      "scope_and_credit": "Froese and George set this domain in the original paper. The later Trureturing witness is a single member of this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quiver has a length zero path at bottom. No positive length path can return to bottom along strict covers.",
+      "clause": "rooted-saturated-paths",
+      "conclusion": "The path type at an endpoint represents exactly the saturated rooted paths used in the source partition model.",
+      "definitions": "The quiver has one edge for a strict Hasse cover, and its typed paths are chains of those edges starting at bottom.",
+      "dependencies": "The path definition on page 3 and the self path count on page 4 support this construct. Target lines 12 through 32 supply finiteness and finite instances.",
+      "hypotheses": "The partial order makes every edge strictly increasing. Finiteness yields a saturated path from the least point to each endpoint.",
+      "nonvacuity": "Every endpoint lies above bottom and admits a saturated chain in that finite interval, so each rooted path set has an element.",
+      "quantifiers": "The path type is indexed by each endpoint in the base poset, with the same bottom as its starting point.",
+      "scope_and_credit": "The path conventions are those of Froese and George. The Lean quiver representation implements their rooted model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the least point there is one path and one block. At an endpoint with no outgoing Hasse covers no extension is required.",
+      "clause": "compatible-families",
+      "conclusion": "Appending the final endpoint sends the entire source block into that target block, as in the source deletion condition.",
+      "definitions": "Finpartition on the universe partitions the full endpoint path set. Quiver path extension appends the chosen Hasse edge.",
+      "dependencies": "Definition Two on page 4 uses containment after deleting the last point. Theorem One identifies the paper’s intended covers with those splits.",
+      "hypotheses": "Only blocks of the source partition are tested, and the chosen receiving block must belong to the target partition.",
+      "nonvacuity": "The one block family is compatible because all extensions lie in the full target path set. Singleton partitions also satisfy compatibility.",
+      "quantifiers": "For each endpoint the family supplies a partition. For every cover and every source block it supplies a target block containing all extended paths.",
+      "scope_and_credit": "This is the rooted split model of Froese and George. The correspondence with the count identity for arbitrary maps uses root preservation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each one path endpoint contributes zero to both sums. The coarsest and finest compatible families attain rank zero and the height.",
+      "clause": "refinement-rank-height",
+      "conclusion": "The sums equal the number of split vertices minus the number of base vertices and the number of all rooted paths minus the number of base vertices.",
+      "definitions": "Each block is one vertex of the split. The coarsest family has one vertex per endpoint and the finest family has one vertex per rooted path.",
+      "dependencies": "Definition Four and the proof of Corollary One on page 8 grade the poset of covers. Theorem Two on page 9 identifies the componentwise order.",
+      "hypotheses": "Every endpoint has at least one rooted path and consequently at least one block. The natural number subtractions by one agree with the integer differences.",
+      "nonvacuity": "Coarse and discrete partitions give actual compatible families on every eligible base, including when they coincide.",
+      "quantifiers": "Both sums range over all endpoints. Rank takes a compatible family as input, and height depends only on the base.",
+      "scope_and_credit": "The source grading belongs to Froese and George. The target computes that grading directly because the rank sequence needs just its fibers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count at height includes the discrete family and the count at zero includes the coarse family. If height is zero these are the same rank.",
+      "clause": "rank-counts",
+      "conclusion": "For each valid rank the returned cardinality counts the corresponding elements of the source path cover lattice.",
+      "definitions": "Nat.card counts compatible-family records whose computed source rank equals the index. Proof irrelevance means the compatibility witness adds no multiplicity.",
+      "dependencies": "Question One on page 23 counts elements of rank k. The compatible families and the grading supply the underlying rank fibers.",
+      "hypotheses": "There are finitely many endpoint paths and finitely many partitions at every endpoint. The base has finitely many endpoints.",
+      "nonvacuity": "The coarse family belongs to the fiber at zero. Finiteness of all endpoint choices makes the cardinality a count of a finite set.",
+      "quantifiers": "The function counts the fiber of exactly rank k for every natural index. The predicates inspect precisely the interval from zero through height.",
+      "scope_and_credit": "The rank count is the sequence named by Froese and George. Values outside the source range are unused by this proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Heights zero and one leave no interior indices. Equality of the two products is allowed for every interior index.",
+      "clause": "log-concavity",
+      "conclusion": "The inequality is weak and points from the product of neighboring counts to the square of the middle count.",
+      "definitions": "The product of the immediate neighboring counts is bounded above by the middle count multiplied by itself.",
+      "dependencies": "The convention uses the rank sequence in Question One and its two endpoints determined by Corollary One.",
+      "hypotheses": "Both strict bounds are imposed. They ensure the predecessor and successor are within the source range and the predecessor has the intended natural value.",
+      "nonvacuity": "The fixed witness has an interior index at rank seven, so eligible base posets can impose a genuine comparison.",
+      "quantifiers": "The comparison holds at every natural index strictly between zero and the height, which are precisely the indicated integer indices.",
+      "scope_and_credit": "This is the first property asked by Froese and George. The upstream formal disproof witnesses its failure on the same base as the second property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The mode can be zero or the height. When height is zero, choosing zero leaves only equal-index comparisons.",
+      "clause": "weak-unimodality",
+      "conclusion": "The two monotonicity requirements meet at the chosen mode, with ties allowed on both sides of the sequence.",
+      "definitions": "Weak increase means the earlier count is at most the later count. Weak decrease means the later count is at most the earlier count.",
+      "dependencies": "This is the weak unimodality convention for the rank sequence in Question One. It uses the height and the natural index domain.",
+      "hypotheses": "The bounds for increase follow from natural indices and the mode bound. The bounds for decrease are explicit through the height.",
+      "nonvacuity": "A singleton has a mode at zero. On larger sequences a strict descent followed by a strict ascent can preclude every eligible mode.",
+      "quantifiers": "There exists one natural mode within the stated range. For all pairs of indices on each side of that same mode the indicated inequality holds.",
+      "scope_and_credit": "Froese and George pose the second alternative for the same rank sequence. The Trureturing refutation covers every possible mode for its witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The disjunction includes the case where both properties hold, which occurs for a singleton base and more generally at height zero.",
+      "clause": "universal-disjunction",
+      "conclusion": "The target is the positive statement asked in Question One. One base with both properties false refutes the entire statement.",
+      "definitions": "The two arguments of the disjunction are the log concavity and weak unimodality predicates on the same count function and height.",
+      "dependencies": "The question on page 23 refers to the graded lattice of Section Three and uses the two shape predicates as alternatives.",
+      "hypotheses": "Each base is a finite poset with a least element. Neither distributivity nor any stronger hypothesis is imposed on the base.",
+      "nonvacuity": "The domain contains the singleton as well as the fifteen element witness recorded in the fixed upstream proof.",
+      "quantifiers": "The universal quantifier over base posets precedes the inclusive disjunction. Each base may satisfy either alternative or both.",
+      "scope_and_credit": "The original question belongs to Froese and George. The fixed Trureturing theorem refutes this complete question on one base.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "95fa341d183384fb05f05a606bc90e8651f623d0f2fd346dd5ff6acdebf95ac3",
+  "repository": "lean4human/L4H-20261210-082653-6FFE-froese-george-path-cover-rank-question-1",
+  "reviewer_operation": "site-review-YQ8NelaQqL179YXcqKoPVLnaAT7fA2eFz6i5Y1HMQ_w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question One on page 23 names the complete rank sequence and asks whether it is always log concave or unimodal. The running finite rooted domain, Definition Two, Definition Four and Theorem Two determine the objects and their refinement order. Corollary One identifies the grading used in the rank fibers. The clauses cover the base, paths, compatibility, rank and height, rank counts, both sequence predicates and the inclusive disjunction inside the universal quantifier. The known refutation and the other research questions on that page have distinct roles.",
+  "source_digest": "0283393f13bbf6cd7a514a7074588201ae2a7fb14c3e9e5204be1d24335cc960",
+  "target_id": "proposition"
+}

@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P$ be a finite partially ordered set with least element $\\hat{0}$.",
+      "id": "finite-rooted-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (P : Type) [PartialOrder P] [OrderBot P] [Fintype P],\n    FroeseGeorgeQ1.LogConcave (FroeseGeorgeQ1.rankCount P) (FroeseGeorgeQ1.sourceHeight P) ∨\n      FroeseGeorgeQ1.Unimodal (FroeseGeorgeQ1.rankCount P) (FroeseGeorgeQ1.sourceHeight P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $p\\in P$, let $\\gamma(p)$ be the set of saturated paths from $\\hat{0}$ to $p$, including the length-zero path at $\\hat{0}$.",
+      "id": "rooted-saturated-paths",
+      "lean_fragment": "local instance FroeseGeorgeQ1.hasseQuiver (P : Type) [PartialOrder P] : Quiver P :=\n  ⟨fun x y => PLift (x ⋖ y)⟩\n\n/-- Saturated paths from the least element to a specified vertex. -/\nabbrev FroeseGeorgeQ1.Path (P : Type) [PartialOrder P] [OrderBot P] (p : P) :=\n  Quiver.Path (⊥ : P) p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A path cover is represented by a family $A=(A_p)_{p\\in P}$, where each $A_p$ is a partition of $\\gamma(p)$. The family is compatible if, for each cover relation $u\\lessdot v$ in $P$, extending every path in any one block of $A_u$ along that edge gives paths that all lie in a single block of $A_v$.",
+      "id": "compatible-families",
+      "lean_fragment": "abbrev FroeseGeorgeQ1.Partition (P : Type) [PartialOrder P] [OrderBot P] [Fintype P]\n    (p : P) := Finpartition (Finset.univ : Finset (FroeseGeorgeQ1.Path P p))\n\nabbrev FroeseGeorgeQ1.Family (P : Type) [PartialOrder P] [OrderBot P] [Fintype P] :=\n  ∀ p : P, FroeseGeorgeQ1.Partition P p\n\n/-- Extending the paths of any block along a Hasse edge places them in one block. -/\ndef FroeseGeorgeQ1.Compatible (P : Type) [PartialOrder P] [OrderBot P] [Fintype P]\n    (A : FroeseGeorgeQ1.Family P) : Prop :=\n  ∀ ⦃x y : P⦄ (h : x ⋖ y) (C : Finset (FroeseGeorgeQ1.Path P x)),\n    C ∈ (A x).parts → ∃ D ∈ (A y).parts, ∀ t ∈ C, t.cons ⟨h⟩ ∈ D\n\nstructure FroeseGeorgeQ1.Split (P : Type) [PartialOrder P] [OrderBot P] [Fintype P] where\n  family : FroeseGeorgeQ1.Family P\n  compatible : FroeseGeorgeQ1.Compatible P family",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The compatible families form the path-cover lattice, ordered by componentwise refinement from coarser to finer partitions.\n\nWrite $|A_p|$ for the number of blocks in $A_p$. The rank of $A$ and the height of the lattice are\n$$\n\\rho(A)=\\sum_{p\\in P}(|A_p|-1),\\qquad H=\\sum_{p\\in P}(|\\gamma(p)|-1).\n$$",
+      "id": "refinement-rank-height",
+      "lean_fragment": "noncomputable def FroeseGeorgeQ1.sourceRank (P : Type) [PartialOrder P] [OrderBot P]\n    [Fintype P] (A : FroeseGeorgeQ1.Split P) : ℕ :=\n  ∑ p : P, ((A.family p).parts.card - 1)\n\nnoncomputable def FroeseGeorgeQ1.sourceHeight (P : Type) [PartialOrder P] [OrderBot P]\n    [Fintype P] : ℕ := ∑ p : P, (Fintype.card (FroeseGeorgeQ1.Path P p) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $0\\le k\\le H$, let $r_k$ be the number of compatible families of rank $k$.",
+      "id": "rank-counts",
+      "lean_fragment": "noncomputable def FroeseGeorgeQ1.rankCount (P : Type) [PartialOrder P] [OrderBot P]\n    [Fintype P] (k : ℕ) : ℕ :=\n  Nat.card {A : FroeseGeorgeQ1.Split P // FroeseGeorgeQ1.sourceRank P A = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The sequence is log-concave. For every integer $0<k<H$, $r_{k-1}r_{k+1}\\le r_k^2$.",
+      "id": "log-concavity",
+      "lean_fragment": "def FroeseGeorgeQ1.LogConcave (r : ℕ → ℕ) (height : ℕ) : Prop :=\n  ∀ k : ℕ, 0 < k → k < height → r (k - 1) * r (k + 1) ≤ r k * r k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The sequence is unimodal. There is an integer $0\\le m\\le H$ such that $r_i\\le r_j$ whenever $0\\le i\\le j\\le m$, and $r_i\\ge r_j$ whenever $m\\le i\\le j\\le H$.",
+      "id": "weak-unimodality",
+      "lean_fragment": "def FroeseGeorgeQ1.Unimodal (r : ℕ → ℕ) (height : ℕ) : Prop :=\n  ∃ m : ℕ, m ≤ height ∧\n    (∀ i j : ℕ, i ≤ j → j ≤ m → r i ≤ r j) ∧\n    (∀ i j : ℕ, m ≤ i → i ≤ j → j ≤ height → r j ≤ r i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such $P$ at least one of the following holds?",
+      "id": "universal-disjunction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (P : Type) [PartialOrder P] [OrderBot P] [Fintype P],\n    FroeseGeorgeQ1.LogConcave (FroeseGeorgeQ1.rankCount P) (FroeseGeorgeQ1.sourceHeight P) ∨\n      FroeseGeorgeQ1.Unimodal (FroeseGeorgeQ1.rankCount P) (FroeseGeorgeQ1.sourceHeight P)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fcbd63bf6ef2f03eccbb28090da35b86bf3eac9e",
+  "reading": {
+    "en": {
+      "contribution": "The statement makes the source model explicit by counting compatible partitions of rooted paths at each lattice rank. It asks whether, for each eligible base poset, at least one of the two rank sequence properties holds.",
+      "credit": "Matteus Froese and Ian George posed Question One and gave the partition model and its grading. In the Trureturing project, the successor search identified a fifteen element base poset, the source review independently counted its ranks, and the formalization verified that the same poset refutes both properties.",
+      "motivation": "The path cover lattice of a finite poset with a least element is supersolvable. Froese and George ask whether its numbers of elements at successive ranks always form a log concave or unimodal sequence.",
+      "statement": "Let $P$ be a finite partially ordered set with least element $\\hat{0}$. For each $p\\in P$, let $\\gamma(p)$ be the set of saturated paths from $\\hat{0}$ to $p$, including the length-zero path at $\\hat{0}$. A path cover is represented by a family $A=(A_p)_{p\\in P}$, where each $A_p$ is a partition of $\\gamma(p)$. The family is compatible if, for each cover relation $u\\lessdot v$ in $P$, extending every path in any one block of $A_u$ along that edge gives paths that all lie in a single block of $A_v$. The compatible families form the path-cover lattice, ordered by componentwise refinement from coarser to finer partitions.\n\nWrite $|A_p|$ for the number of blocks in $A_p$. The rank of $A$ and the height of the lattice are\n$$\n\\rho(A)=\\sum_{p\\in P}(|A_p|-1),\\qquad H=\\sum_{p\\in P}(|\\gamma(p)|-1).\n$$\nFor each $0\\le k\\le H$, let $r_k$ be the number of compatible families of rank $k$.\n\nIs it true that for every such $P$ at least one of the following holds?\n\n- The sequence is log-concave. For every integer $0<k<H$, $r_{k-1}r_{k+1}\\le r_k^2$.\n- The sequence is unimodal. There is an integer $0\\le m\\le H$ such that $r_i\\le r_j$ whenever $0\\le i\\le j\\le m$, and $r_i\\ge r_j$ whenever $m\\le i\\le j\\le H$.",
+      "title": "Froese–George Question 1 on path-cover rank sequences"
+    },
+    "zh": {
+      "contribution": "本题采用原文的有根路径相容分划模型，逐秩计数，并明确询问对每个满足假设的基偏序集，两种秩序列性质是否至少有一种成立。",
+      "credit": "Matteus Froese 和 Ian George 提出第一题，并给出路径分划模型及其分级。Trureturing 的后续搜索构造了一个十五元基偏序集，来源核对独立核算各秩计数，形式化工作验证了同一偏序集使两种性质都失败。",
+      "motivation": "有最小元的有限偏序集的路径覆盖格具有超可解性。Froese 和 George 问这类格的各秩元素个数所成的序列是否总具有对数凹性或单峰性。",
+      "statement": "设 $P$ 是有最小元 $\\hat{0}$ 的有限偏序集。对每个 $p\\in P$，令 $\\gamma(p)$ 为从 $\\hat{0}$ 到 $p$ 的饱和路径集合，其中 $\\gamma(\\hat{0})$ 包含长度为零的路径。用分划族 $A=(A_p)_{p\\in P}$ 表示路径覆盖，其中 $A_p$ 是 $\\gamma(p)$ 的一个分划。如果对 $P$ 的每条覆盖边 $u\\lessdot v$，沿该边延伸 $A_u$ 任意同一块中的所有路径，所得路径都落在 $A_v$ 的同一块内，则称该分划族相容。相容分划族按各分量从粗分划到细分划的细化关系构成路径覆盖格。\n\n记 $|A_p|$ 为 $A_p$ 的块数。$A$ 的秩和路径覆盖格的高度分别为\n$$\n\\rho(A)=\\sum_{p\\in P}(|A_p|-1),\\qquad H=\\sum_{p\\in P}(|\\gamma(p)|-1).\n$$\n对于每个 $0\\le k\\le H$，令 $r_k$ 为秩为 $k$ 的相容分划族的个数。\n\n是否对每个这样的 $P$，以下两个性质中至少有一个成立？\n\n- 序列对数凹。对每个满足 $0<k<H$ 的整数 $k$，都有 $r_{k-1}r_{k+1}\\le r_k^2$。\n- 序列单峰。存在整数 $m$ 满足 $0\\le m\\le H$，使得当 $0\\le i\\le j\\le m$ 时有 $r_i\\le r_j$，而当 $m\\le i\\le j\\le H$ 时有 $r_i\\ge r_j$。",
+      "title": "Froese–George 第 1 题：路径覆盖格的秩计数序列"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082653-6FFE-froese-george-path-cover-rank-question-1",
+  "review_scope": {
+    "boundary_cases": "The least point contributes its length zero path. Heights zero and one give no interior log concavity test, and the weak unimodality mode may lie at either endpoint.",
+    "correspondence": {
+      "conclusion": "The target universally asks for log concavity or weak unimodality of the rank counts for each base. A counterexample must fail both conditions on one base.",
+      "correspondence": "Represent rooted paths by Hasse quiver paths and path splits by compatible partitions. The number of cover vertices is the total block count, which translates the source grading to the displayed sums.",
+      "definitions": "Definition Two describes compatible endpoint partitions of saturated rooted paths. Definition Four and Theorem Two give the lattice order, and Corollary One supplies the rank and height.",
+      "hypotheses": "The base is a finite partially ordered set with least element. The finite unique minimal element convention of the source is equivalent to this assumption.",
+      "reviewer": "site-review-YQ8NelaQqL179YXcqKoPVLnaAT7fA2eFz6i5Y1HMQ_w",
+      "scope": "The review covers all of Question One for the rooted lattice in Section Three. The other questions on page 23 concern different properties of path covers.",
+      "source_statement": "Question One on page 23 of the first arXiv version asks whether the rank counts of the path cover lattice are always log concave or unimodal."
+    },
+    "dependencies": "The mathematical correspondence uses the source path convention, Definition Two, Definition Four, Corollary One and Theorem Two. The frozen Lean target uses Mathlib quiver paths, finite partitions and finite cardinalities.",
+    "domains": "The base is finite and rooted. Endpoints range over the base, paths are saturated and rooted, and rank counts and their indices lie in the natural numbers.",
+    "nonvacuity": "A singleton base and its full endpoint partition realize the domain. For any base, its coarse and discrete families attain the extreme ranks, and the fixed refutation exhibits an interior rank.",
+    "preparer": "site-publication-fcbd63bf6ef2f03eccbb28090da35b86bf3eac9e",
+    "reviewer": "site-review-YQ8NelaQqL179YXcqKoPVLnaAT7fA2eFz6i5Y1HMQ_w",
+    "source_sha256": "0283393f13bbf6cd7a514a7074588201ae2a7fb14c3e9e5204be1d24335cc960",
+    "target_digest": "1f9b958712929183926fa410354dc687d7404459fc78d30bf204e8f9c63b874b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matteus Froese",
+      "Ian George"
+    ],
+    "locator": "§4, Question 1, printed p. 23 (PDF p. 23).",
+    "path": "README.md",
+    "prior_credit": "Matteus Froese and Ian George posed Question 1 and established the grading of the path-cover lattice. TrureTuring issue #33328 records the Codex CLI successor-search construction of a 15-element base poset, the independent check of its rank counts, and the formal probe’s Lean refutation. The fixed Lean declaration refutes both sequence properties on the same poset.",
+    "revision": "fcbd63bf6ef2f03eccbb28090da35b86bf3eac9e",
+    "sha256": "0283393f13bbf6cd7a514a7074588201ae2a7fb14c3e9e5204be1d24335cc960"
+  },
+  "source_digest": "0283393f13bbf6cd7a514a7074588201ae2a7fb14c3e9e5204be1d24335cc960",
+  "sources": {
+    "README.md": {
+      "sha256": "0283393f13bbf6cd7a514a7074588201ae2a7fb14c3e9e5204be1d24335cc960"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nlocal instance FroeseGeorgeQ1.hasseQuiver (P : Type) [PartialOrder P] : Quiver P :=\n  ⟨fun x y => PLift (x ⋖ y)⟩\n\n/-- Saturated paths from the least element to a specified vertex. -/\nabbrev FroeseGeorgeQ1.Path (P : Type) [PartialOrder P] [OrderBot P] (p : P) :=\n  Quiver.Path (⊥ : P) p\n\ninstance FroeseGeorgeQ1.pathFinite {P : Type} [PartialOrder P] [OrderBot P] [Finite P]\n    (p : P) : Finite (FroeseGeorgeQ1.Path P p) := by\n  classical\n  letI : Fintype P := Fintype.ofFinite P\n  letI (x y : P) : Subsingleton (x ⟶ y) :=\n    inferInstanceAs (Subsingleton (PLift (x ⋖ y)))\n  have sorted (t : FroeseGeorgeQ1.Path P p) : t.toList.SortedGT := by\n    rw [List.sortedGT_iff_pairwise, ← List.isChain_iff_pairwise]\n    exact t.isChain_toList_nonempty.imp fun _ _ ⟨e⟩ => e.down.lt\n  apply Finite.of_injective (fun t : FroeseGeorgeQ1.Path P p => t.toList.toFinset)\n  intro t s equality\n  apply Quiver.Path.toList_injective _ p\n  apply (sorted t).eq_of_mem_iff (sorted s)\n  intro x\n  simpa only [List.mem_toFinset] using Finset.ext_iff.mp equality x\n\nnoncomputable instance FroeseGeorgeQ1.pathFintype (P : Type) [PartialOrder P] [OrderBot P]\n    [Finite P] (p : P) : Fintype (FroeseGeorgeQ1.Path P p) := Fintype.ofFinite _\n\nnoncomputable instance FroeseGeorgeQ1.pathDecEq (P : Type) [PartialOrder P] [OrderBot P]\n    (p : P) : DecidableEq (FroeseGeorgeQ1.Path P p) := Classical.decEq _\n\nabbrev FroeseGeorgeQ1.Partition (P : Type) [PartialOrder P] [OrderBot P] [Fintype P]\n    (p : P) := Finpartition (Finset.univ : Finset (FroeseGeorgeQ1.Path P p))\n\nabbrev FroeseGeorgeQ1.Family (P : Type) [PartialOrder P] [OrderBot P] [Fintype P] :=\n  ∀ p : P, FroeseGeorgeQ1.Partition P p\n\n/-- Extending the paths of any block along a Hasse edge places them in one block. -/\ndef FroeseGeorgeQ1.Compatible (P : Type) [PartialOrder P] [OrderBot P] [Fintype P]\n    (A : FroeseGeorgeQ1.Family P) : Prop :=\n  ∀ ⦃x y : P⦄ (h : x ⋖ y) (C : Finset (FroeseGeorgeQ1.Path P x)),\n    C ∈ (A x).parts → ∃ D ∈ (A y).parts, ∀ t ∈ C, t.cons ⟨h⟩ ∈ D\n\nstructure FroeseGeorgeQ1.Split (P : Type) [PartialOrder P] [OrderBot P] [Fintype P] where\n  family : FroeseGeorgeQ1.Family P\n  compatible : FroeseGeorgeQ1.Compatible P family\n\nnoncomputable def FroeseGeorgeQ1.sourceRank (P : Type) [PartialOrder P] [OrderBot P]\n    [Fintype P] (A : FroeseGeorgeQ1.Split P) : ℕ :=\n  ∑ p : P, ((A.family p).parts.card - 1)\n\nnoncomputable def FroeseGeorgeQ1.sourceHeight (P : Type) [PartialOrder P] [OrderBot P]\n    [Fintype P] : ℕ := ∑ p : P, (Fintype.card (FroeseGeorgeQ1.Path P p) - 1)\n\nnoncomputable def FroeseGeorgeQ1.rankCount (P : Type) [PartialOrder P] [OrderBot P]\n    [Fintype P] (k : ℕ) : ℕ :=\n  Nat.card {A : FroeseGeorgeQ1.Split P // FroeseGeorgeQ1.sourceRank P A = k}\n\ndef FroeseGeorgeQ1.LogConcave (r : ℕ → ℕ) (height : ℕ) : Prop :=\n  ∀ k : ℕ, 0 < k → k < height → r (k - 1) * r (k + 1) ≤ r k * r k\n\ndef FroeseGeorgeQ1.Unimodal (r : ℕ → ℕ) (height : ℕ) : Prop :=\n  ∃ m : ℕ, m ≤ height ∧\n    (∀ i j : ℕ, i ≤ j → j ≤ m → r i ≤ r j) ∧\n    (∀ i j : ℕ, m ≤ i → i ≤ j → j ≤ height → r j ≤ r i)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (P : Type) [PartialOrder P] [OrderBot P] [Fintype P],\n    FroeseGeorgeQ1.LogConcave (FroeseGeorgeQ1.rankCount P) (FroeseGeorgeQ1.sourceHeight P) ∨\n      FroeseGeorgeQ1.Unimodal (FroeseGeorgeQ1.rankCount P) (FroeseGeorgeQ1.sourceHeight P)\n",
+    "state": "preparing",
+    "target_digest": "1f9b958712929183926fa410354dc687d7404459fc78d30bf204e8f9c63b874b"
+  },
+  "target_id": "proposition"
+}
